@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Hira!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            background: black;
+        }
+        .fireworks {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: white;
+            border-radius: 50%;
+            animation: explode 1s ease-out infinite;
+        }
+        @keyframes explode {
+            0% { transform: scale(0); opacity: 1; }
+            50% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+        #message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2em;
+            color: white;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+        #celebrateBtn {
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            font-size: 1.2em;
+            background: pink;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+        #cakePage {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: pink;
+            text-align: center;
+            padding-top: 50px;
+        }
+        #cake {
+            width: 300px;
+            height: auto;
+        }
+        #bloomBtn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 1.2em;
+            background: white;
+            color: pink;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .candle {
+            position: absolute;
+            width: 10px;
+            height: 50px;
+            background: yellow;
+            border-radius: 5px;
+            top: 200px;
+            opacity: 0.5;
+            transition: opacity 1s, box-shadow 1s;
+        }
+        .candle.bloomed {
+            opacity: 1;
+            box-shadow: 0 0 20px yellow;
+        }
+        #letterPage {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: lightpink;
+            text-align: center;
+            padding-top: 100px;
+        }
+        #letterbox {
+            width: 200px;
+            height: 150px;
+            background: brown;
+            border: 2px solid black;
+            cursor: pointer;
+            margin: 0 auto;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s;
+        }
+        #letterbox.open {
+            transform: rotateY(180deg);
+        }
+        #letterMessage {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotateY(180deg);
+            font-size: 1.5em;
+            color: black;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+        #letterbox.open #letterMessage {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="fireworks" id="fireworks"></div>
+    <div id="message">Happy Birthday Hira Rasheed✨🤍</div>
+    <button id="celebrateBtn">Click to Celebrate</button>
+
+    <div id="cakePage">
+        <img id="cake" src="https://via.placeholder.com/300x200/ff69b4/ffffff?text=Pink+Cake" alt="Pink Cake">
+        <div class="candle" style="left: 45%;"></div>
+        <div class="candle" style="left: 50%;"></div>
+        <div class="candle" style="left: 55%;"></div>
+        <button id="bloomBtn">Bloom the Candles</button>
+    </div>
+
+    <div id="letterPage">
+        <div id="letterbox">
+            <div id="letterMessage">
+                Dear Hira,<br>
+                Wishing you a day filled with love, laughter, and all your heart's desires. May this year bring you endless joy and beautiful memories. Happy Birthday! 🎉💖
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fireworks animation
+        const fireworks = document.getElementById('fireworks');
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = Math.random() * 100 + '%';
+            firework.style.top = Math.random() * 100 + '%';
+            fireworks.appendChild(firework);
+            setTimeout(() => firework.remove(), 1000);
+        }
+        const fireworkInterval = setInterval(createFirework, 200);
+        setTimeout(() => {
+            clearInterval(fireworkInterval);
+            document.getElementById('message').style.opacity = '1';
+            document.getElementById('celebrateBtn').style.opacity = '1';
+        }, 10000);
+
+        // Celebrate button
+        document.getElementById('celebrateBtn').addEventListener('click', () => {
+            document.body.style.background = 'pink';
+            document.getElementById('fireworks').style.display = 'none';
+            document.getElementById('message').style.display = 'none';
+            document.getElementById('celebrateBtn').style.display = 'none';
+            document.getElementById('cakePage').style.display = 'block';
+        });
+
+        // Bloom candles
+        document.getElementById('bloomBtn').addEventListener('click', () => {
+            const candles = document.querySelectorAll('.candle');
+            candles.forEach(candle => candle.classList.add('bloomed'));
+            setTimeout(() => {
+                document.getElementById('cakePage').style.display = 'none';
+                document.getElementById('letterPage').style.display = 'block';
+            }, 2000);
+        });
+
+        // Open letterbox
+        document.getElementById('letterbox').addEventListener('click', () => {
+            document.getElementById('letterbox').classList.add('open');
+        });
+    </script>
+</body>
+</html>
